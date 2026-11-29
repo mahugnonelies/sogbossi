@@ -373,7 +373,37 @@ document.querySelectorAll(".unmute-btn").forEach((btn, i) => {
   });
 });
 
+/* ===== ABOUT IMAGE AUTO SLIDER ===== */
 
+document.querySelectorAll(".about-image").forEach(container => {
+
+  const images = container.querySelectorAll("img");
+
+  // Une seule image : aucun carrousel
+  if (images.length <= 1) {
+    if (images.length === 1) {
+      images[0].classList.add("active");
+    }
+    return;
+  }
+
+  let currentIndex = 0;
+
+  images.forEach((img, index) => {
+    img.classList.toggle("active", index === 0);
+  });
+
+  setInterval(() => {
+
+    images[currentIndex].classList.remove("active");
+
+    currentIndex = (currentIndex + 1) % images.length;
+
+    images[currentIndex].classList.add("active");
+
+  }, 3000);
+
+});
 
 
   
